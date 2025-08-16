@@ -1,0 +1,75 @@
+[Apprentice]
+name = "Apprentice"
+cost = 0
+type = "Hero"
+description = "+1 rune"
+
+[Militia]
+name = "Militia"
+cost = 0
+type = "Hero"
+description = "+1 power"
+
+[Mystic]
+name = "Mystic"
+cost = 3
+honor = 1
+type = "Hero"
+description = "+2 rune"
+
+[HeavyInfantry]
+name = "Heavy Infantry"
+cost = 2
+honor = 1
+type = "Hero"
+description = "+2 power"
+
+[Cultist]
+name = "Cultist"
+cost = 2
+type = "Monster"
+description = "Reward: 1 honor\n(The Cultist does not go to the void when defeated. You can defeat the Cultist any number of times each turn.)"
+
+[ArhaInitiate]
+name = "Arha Initiate"
+cost = 1
+honor = 1
+copies = 3
+type = "Enlightened Hero"
+description = "Draw a card."
+flavor_text = "Nellin observed the whirling movements of the Initiates. \"Are they practicing forms?\" he asked. \"No,\" came the instructor's replay. \"They are meditating.\""
+
+[CetraWeaverOfStars]
+name = "Cetra, Weaver of Stars"
+cost = 7
+honor = 4
+copies = 1
+type = "Lifebound Hero"
+description = "Acquire a Hero without paying its cost.\nPlace it on top of your deck."
+flavor_text = "\"Your destiny is in the stars, and if the Mother finds you worthy, I will lay it at your feet.\""
+
+[AvatarGolem]
+name = "Avatar Golem"
+cost = 4
+honor = 2
+copies = 2
+type = "Mechana Hero"
+description = "Gain 2 power.\nGain 1 honor for each faction among Construct you control. (Factions are Enlightened, Mechana, Lifebound, and Void.)"
+
+[ArbiterOfThePrecipice]
+name = "Arbiter of the Precipice"
+cost = 4
+honor = 1
+copies = 2
+type = "Void Hero"
+description = "Draw two cards. Banish a card in your hand."
+flavor_text = "\"Memory and history are no concern of mine. This foul thing should never have existed. Now, it will be as if it never did.\""
+
+[Muramasa]
+name = "Muramasa"
+cost = 7
+honor = 4
+copies = 1
+type = "Void Construct"
+description = "Once per turn, gain 3 power"
+flavor_text = "Wield the devil, and hell will tremble before you."
