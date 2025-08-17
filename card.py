@@ -1,11 +1,15 @@
 from __future__ import annotations
-from abc import ABC, abstractmethod
+from abc import ABC
+from typing import Protocol
 from copy import deepcopy
 from enum import StrEnum
 import random
 import tomllib
 
+import utils
+
 CARDS_TOML_PATH = "cards.toml"
+
 
 class Faction(StrEnum):
     ENLIGHTENED = "Enlightened"
@@ -20,7 +24,34 @@ class CardType(StrEnum):
     MONSTER = "Monster"
 
 
-class Card(ABC):
+class Playable(Protocol):
+    def play(self, manager: "GameManager", player: "Player"):
+        pass
+
+
+class UsableConstruct(Protocol):
+    def use(self, manager: "GameManager", player: "Player"):
+        """Indicates that the construct can be manually used to trigger some effect"""
+        pass
+
+
+class TriggerableConstruct(Protocol):
+    def maybe_trigger(self, manager: "GameManager", player: "Player", cmd: "Commands", card: Card | None):
+        """Trigger the construct if applicable
+
+        This is called right after every command made by the player.
+
+        Check if the construct should be triggered
+        and perform the appropriate actions if so.
+        """
+        pass
+
+    def reset(self):
+        """Called at the end of a turn to reset the construct's state"""
+        pass
+
+
+class Card(ABC, Playable):
     name: str
     cost: int
     honor: int
@@ -82,10 +113,6 @@ class Card(ABC):
         )
         return f"\t{self.name} (Cost: {self.cost}) [{card_type_label}]\n\t\t{self.description}"
 
-    @abstractmethod
-    def play(self, manager: "GameManager", player: "Player"):
-        pass
-
 
 class Apprentice(Card):
     def play(self, manager, player):
@@ -120,24 +147,17 @@ class ArhaInitiate(Card):
 
 class CetraWeaverOfStars(Card):
     def play(self, manager, player):
-        print("Which hero do you want to acquire without cost (0-5)?")
-        for card in manager.center_row:
-            print(card)
-        try:
-            arg = int(input("> "))
-            if arg < 0 or arg >= 6:
-                print("Invalid argument")
-                self.play(manager, player)
-                return
-            card = manager.center_row[arg]
-            if card.card_type == CardType.HERO:
-                card = manager.acquire_center_card(arg)
-                player.draw_pile.append(card)
-            else:
-                print("Not a hero")
-                self.play(manager, player)
-        except ValueError:
-            print("Invalid argument")
+        choices = [Mystic(), HeavyInfantry()] + manager.center_row
+        choice = utils.get_card_choice(
+            choices, "Which hero do you want to acquire without cost?"
+        )
+        card = choices[choice]
+        if card.card_type == CardType.HERO:
+            if choice >= 2:
+                card = manager.acquire_center_card(choice)
+            player.draw_pile.append(card)
+        else:
+            print("Not a hero")
             self.play(manager, player)
 
 
@@ -150,25 +170,26 @@ class AvatarGolem(Card):
 class ArbiterOfThePrecipice(Card):
     def play(self, manager, player):
         player.draw(2)
-        print(f"Which card should be banished (0-{len(player.hand)}?")
-        for card in player.hand:
-            print(card)
-        try:
-            arg = int(input("> "))
-            if arg < 0 or arg >= len(player.hand):
-                print("Invalid argument")
-                self.play(manager, player)
-                return
-            card = player.hand.pop(arg)
-            manager.void_pile.append(card)
-        except ValueError:
-            print("Invalid argument")
-            self.play(manager, player)
+        choice = utils.get_card_choice(
+            player.hand, "Which card should be banished?"
+        )
+        card = player.hand.pop(choice)
+        manager.void_pile.append(card)
 
 
-class Muramasa(Card):
+class Muramasa(Card, TriggerableConstruct):
+    triggered: bool = False
+
     def play(self, manager, player):
-        player.construct_tray.append(self) # TODO: Figure out how to trigger constructs
+        player.construct_tray.append(self)
+
+    def maybe_trigger(self, manager, player):
+        if not self.triggered:
+            player.current_power += 3
+            self.triggered = True
+
+    def reset(self):
+        self.triggered = False
 
 
 def initialize_deck_from_toml() -> list[Card]:

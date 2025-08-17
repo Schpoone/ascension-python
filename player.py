@@ -1,6 +1,7 @@
 import random
 from enum import StrEnum
 
+import utils
 from card import Card, CardType, Apprentice, Militia, Mystic, HeavyInfantry, Cultist
 
 
@@ -93,60 +94,35 @@ class Player:
                 if not self.hand:
                     print("No cards left in hand to play")
                     return self.handle_command(manager)
-                for idx, card in enumerate(self.hand):
-                    print(f"(Index: {idx}) {card}")
-                print(f"Which card (0-{len(self.hand) - 1})?")
-                try:
-                    arg = int(input("> "))
-                except ValueError:
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                if arg < 0 or arg >= len(self.hand):
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                return Commands.PLAY_CARD, arg
+                return Commands.PLAY_CARD, utils.get_card_choice(
+                    self.hand, "Which card do you want to play?"
+                )
             case Commands.BUY_CARD:
                 choices = [Mystic(), HeavyInfantry()] + manager.center_row
-                for idx, card in enumerate(choices):
-                    print(f"(Index: {idx}) {card}")
-                print(f"Which card (0-{len(choices) - 1})?")
-                try:
-                    arg = int(input("> "))
-                except ValueError:
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                if arg < 0 or arg >= len(choices):
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                card = choices[arg]
+                choice = utils.get_card_choice(
+                    choices, "Which card do you want to buy?"
+                )
+                card = choices[choice]
                 if card.card_type == CardType.MONSTER:
                     print("Cannot buy a monster")
                     return self.handle_command(manager)
                 if card.cost > self.current_runes:
                     print("Not enough runes")
                     return self.handle_command(manager)
-                return Commands.BUY_CARD, arg
+                return Commands.BUY_CARD, choice
             case Commands.KILL_CARD:
                 choices = [Cultist()] + manager.center_row
-                for idx, card in enumerate(choices):
-                    print(f"(Index: {idx}) {card}")
-                print(f"Which card (0-{len(choices) - 1})?")
-                try:
-                    arg = int(input("> "))
-                except ValueError:
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                if arg < 0 or arg >= len(choices):
-                    print("Invalid argument")
-                    return self.handle_command(manager)
-                card = choices[arg]
+                choice = utils.get_card_choice(
+                    choices, "Which monster do you want to kill?"
+                )
+                card = choices[choice]
                 if card.card_type != CardType.MONSTER:
                     print("Cannot kill a non-monster")
                     return self.handle_command(manager)
                 if card.cost > self.current_power:
                     print("Not enough power")
                     return self.handle_command(manager)
-                return Commands.KILL_CARD, arg
+                return Commands.KILL_CARD, choice
             case Commands.END_TURN:
                 return Commands.END_TURN, None
             case _:
