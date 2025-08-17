@@ -1,3 +1,4 @@
+### Common ###
 [Apprentice]
 name = "Apprentice"
 cost = 0
@@ -24,12 +25,84 @@ honor = 1
 type = "Hero"
 description = "+2 power"
 
+### Monster ###
 [Cultist]
 name = "Cultist"
 cost = 2
 type = "Monster"
 description = "Reward: 1 honor\n(The Cultist does not go to the void when defeated. You can defeat the Cultist any number of times each turn.)"
 
+[AvatarOfTheFallen]
+name = "Avatar of the Fallen"
+cost = 7
+copies = 1
+type = "Monster"
+description = "Unbanishable\nReward: Gain 4 honor. You may acquire or defeat any card in the center row without paying its cost."
+
+[CorrosiveWidow]
+name = "Corrosive Widow"
+cost = 4
+copies = 4
+type = "Monster"
+description = "Reward: Gain 3 honor. Each opponent must destroy a Construct they control."
+
+[EarthTyrant]
+name = "Earth Tyrant"
+cost = 6
+copies = 2
+type = "Monster"
+description = "Reward: Gain 5 honor. Draw two cards."
+
+[Mephit]
+name = "Mephit"
+cost = 3
+copies = 3
+type = "Monster"
+description = "Reward: Gain 2 honor. You may banish a card in the center row."
+
+[MistakeOfCreation]
+name = "Mistake of Creation"
+cost = 4
+copies = 4
+type = "Monster"
+description = "Reward: Gain 4 honor. You may banish a card in the center row and/or a card in your discard pile."
+
+[SamaelsTrickster]
+name = "Samael's Trickster"
+cost = 3
+copies = 4
+type = "Monster"
+description = "Reward: Gain 1 honor and 1 rune."
+
+[SeaTyrant]
+name = "Sea Tyrant"
+cost = 5
+copies = 3
+type = "Monster"
+description = "Reward: Gain 5 honor. If an opponent has more than one Construct, that player must destroy all but one Construct he controls."
+
+[TormentedSoul]
+name = "Tormented Soul"
+cost = 3
+copies = 3
+type = "Monster"
+description = "Reward: Gain 1 honor. Draw a card."
+
+[WindTyrant]
+name = "Wind Tyrant"
+cost = 5
+copies = 3
+type = "Monster"
+description = "Reward: Gain 3 honor and 3 runes."
+
+[XeronDukeOfLies]
+name = "Xeron, Duke of Lies"
+cost = 6
+copies = 1
+type = "Monster"
+description = "Reward: Gain 3 honor. Take a card at random from each opponent's hand and add that card to your hand."
+
+### Enlightened ###
 [ArhaInitiate]
 name = "Arha Initiate"
 cost = 1
@@ -39,6 +112,88 @@ type = "Enlightened Hero"
 description = "Draw a card."
 flavor_text = "Nellin observed the whirling movements of the Initiates. \"Are they practicing forms?\" he asked. \"No,\" came the instructor's replay. \"They are meditating.\""
 
+[ArhaTemplar]
+name = "Arha Templar"
+cost = 4
+honor = 3
+copies = 2
+type = "Enlightened Hero"
+description = "Defeat a Monster that has 4 power or less without paying its cost."
+flavor_text = "Sharpen the mind, and the sword will follow."
+
+[AsceticOfTheLidlessEye]
+name = "Ascetic of the Lidless Eye"
+cost = 5
+honor = 2
+copies = 2
+type = "Enlightened Hero"
+description = "Draw two cards."
+flavor_text = "\"There is nothing obscure about what is to come, Godslayer; the future is always clear to those who choose to see. It is your judgment that is clouded.\""
+
+[MasterDhartha]
+name = "Master Dhartha"
+cost = 7
+honor = 3
+copies = 1
+type = "Enlightened Hero"
+description = "Draw three cards."
+flavor_text = "At the height of the war, the Godslayer ascended six-thousand, six-hundred sixty-six steps to seek Dhartha's counsel, only to be turned away."
+
+[OziahThePeerless]
+name = "Oziah the Peerless"
+cost = 6
+honor = 3
+copies = 1
+type = "Enlightened Hero"
+description = "Defeat a Monster that has 6 power or less without paying its cost."
+flavor_text = "\"Child, this new world must have north and south, east and west,\" Logos said. Oziah drew his sword and cut twice.\n\"Father, it is done,\" he replied."
+
+[SeerOfTheForkedPath]
+name = "Seer of the Forked Path"
+cost = 2
+honor = 1
+copies = 3
+type = "Enlightened Hero"
+description = "Draw a card. You may banish a card in the center row."
+flavor_text = "\"The left path holds death for you, Godslayer. The right path, death for her. You must choose quickly- Samael is on the move.\""
+
+[TempleLibrarian]
+name = "Temple Librarian"
+cost = 2
+honor = 1
+copies = 3
+type = "Enlightened Hero"
+description = "Discard a card. If you do, draw two cards."
+flavor_text = "\"Without knowledge, power is illusory. Without order, knowledge is fragmented. Without me, order is impossible.\""
+
+[TwofoldAskara]
+name = "Twofold Askara"
+cost = 4
+honor = 2
+copies = 1
+type = "Enlightened Hero"
+description = "Copy the effect of a Hero played this turn."
+flavor_text = "Samael had ensorcelled the catacomb gate to take the life of the disenchanter that broke it. Only the beloved of the Godslayer had that knack. Unbidden, the Askara acted in her stead."
+
+[TheAllSeeingEye]
+name = "The All-Seeing Eye"
+cost = 6
+honor = 2
+copies = 1
+type = "Enlightened Construct"
+description = "Once per turn, you may draw a card."
+flavor_text = "In Arha, knowledge is an unparalleled good. All are judged not by their deeds, but their ideas."
+
+[TabletOfTimesDawn]
+name = "Tablet of Time's Dawn"
+cost = 5
+honor = 2
+copies = 1
+type = "Enlightened Construct"
+description = "You may banish this Construct to take an additional turn after this one."
+flavor_text = "Foremost of Logos' sons was Time: a cheater, a scoundrel, destined to lord over all in the end."
+
+### Lifebound ###
 [CetraWeaverOfStars]
 name = "Cetra, Weaver of Stars"
 cost = 7
@@ -48,6 +203,79 @@ type = "Lifebound Hero"
 description = "Acquire a Hero without paying its cost.\nPlace it on top of your deck."
 flavor_text = "\"Your destiny is in the stars, and if the Mother finds you worthy, I will lay it at your feet.\""
 
+[DruidsOfTheStoneCircle]
+name = "Druids of the Stone Circle"
+cost = 4
+honor = 3
+copies = 2
+type = "Lifebound Hero"
+description = "Acquire a Hero that costs 3 runes or less without paying its cost. Place it on top of your deck."
+flavor_text = "For countless centuries in Ogo the order of the Stone Circle worked to deepen their connection to all living things."
+
+[FlytrapWitch]
+name = "Flytrap Witch"
+cost = 5
+honor = 2
+copies = 2
+type = "Lifebound Hero"
+description = "Gain 2 honor.\nDraw a card."
+flavor_text = "She was guide to both would-be leaders, but only the Godslayer reached the other side of the swamp. His rival simply vanished."
+
+[Landtalker]
+name = "Landtalker"
+cost = 6
+honor = 3
+copies = 1
+type = "Lifebound Hero"
+description = "Gain 3 runes."
+flavor_text = "\"This land is a prisoner, Godslayer. You tear out its hair from the ground, rip out its innards from the mountains, drink its blood from the seas. Come to Ogo, and experience the joy of free earth.\""
+
+[LifeboundInitiate]
+name = "Lifebound Initiate"
+cost = 1
+honor = 1
+copies = 3
+type = "Lifebound Hero"
+description = "Gain 1 rune and 1 honor."
+flavor_text = "There is but one true Mother, and all the Lifebound are her children"
+
+[RunicLycanthrope]
+name = "Runic Lycanthrope"
+cost = 3
+honor = 1
+copies = 2
+type = "Lifebound Hero"
+description = "Gain 2 runes.\nIf you have played a Lifebound Hero this turn, gain 2 power."
+flavor_text = "\"Senses. Speed. Reflexes. Cunning. Only a foold would call this a curse.\""
+
+[WolfShaman]
+name = "Wolf Shaman"
+cost = 3
+honor = 1
+copies = 3
+type = "Lifebound Hero"
+description = "Gain 1 rune.\nDraw a card."
+flavor_text = "Each evening, the newcomer would climb the parapet and howl mournfully at the moon. On the third night, the moon howled back."
+
+[Snapdragon]
+name = "Snapdragon"
+cost = 5
+honor = 2
+copies = 2
+type = "Lifebound Construct"
+description = "Once per turn, gain 1 rune.\nThe first time you play a Lifebound Hero each turn, gain 1 honor."
+flavor_text = "There is no deadlier poison than pride."
+
+[YggdrasilStaff]
+name = "Yggdrasil Staff"
+cost = 4
+honor = 2
+copies = 2
+type = "Lifebound Construct"
+description = "Once per turn, gain 1 power.\nOnce per turn, you may spend 4 runes to gain 3 honor."
+flavor_text = "As it grows, so grows the legend of its wielder."
+
+### Mechana ###
 [AvatarGolem]
 name = "Avatar Golem"
 cost = 4
@@ -56,6 +284,88 @@ copies = 2
 type = "Mechana Hero"
 description = "Gain 2 power.\nGain 1 honor for each faction among Construct you control. (Factions are Enlightened, Mechana, Lifebound, and Void.)"
 
+[KorTheFerromancer]
+name = "Kor, the Ferromancer"
+cost = 3
+honor = 2
+copies = 1
+type = "Mechana Hero"
+description = "Gain 2 power.\nDraw a card if you control 2 or more Constructs."
+flavor_text = "Warning: junkyard may be hazardous. Proceed with caution"
+
+[MechanaInitiate]
+name = "Mechana Initiate"
+cost = 1
+honor = 1
+copies = 3
+type = "Mechana Hero"
+description = "Gain 1 rune or 1 power."
+flavor_text = "Initially encountered slight resistance to acclimation process, enhanced shell's electrofeedback. Unit now functioning as intended."
+
+[ReactorMonk]
+name = "Reactor Monk"
+cost = 4
+honor = 2
+copies = 2
+type = "Mechana Hero"
+description = "Gain 2 runes.\nYou play 1 rune less the next time you acquire a Construct this turn."
+flavor_text = "core power output up 20%. Monk Mortality rate up 20%."
+
+[BurrowerMarkII]
+name = "Burrower Mark II"
+cost = 3
+honor = 3
+copies = 2
+type = "Mechana Construct"
+description = "Once per turn, when you put a Mechana Construct into play (including this one), draw a card."
+flavor_text = "can you dig it?"
+
+[TheGrandDesign]
+name = "The Grand Design"
+cost = 6
+honor = 6
+copies = 2
+type = "Mechana Construct"
+description = "Once per turn, gain 2 runes. You may spend it only to acquire Mechana Constructs."
+flavor_text = "divine schematic said to detail the primary function. contains a place for all mechana."
+
+[HedronCannon]
+name = "Hedron Cannon"
+cost = 8
+honor = 8
+copies = 1
+type = "Mechana Construct"
+description = "Once per turn, gain 1 power for each Mechana Construct you control."
+flavor_text = "attention godslayer: conventional war againsT Fallen ONe is a waste of time and resources. New plan: destroy with dimensional cannon as shown"
+
+[HedronLinkDevice]
+name = "Hedron Link Device"
+cost = 7
+honor = 7
+copies = 1
+type = "Mechana Construct"
+description = "You may treat all Constructs as Mechana Constructs."
+flavor_text = "situation: great seal breached. scattered devices from across all realms are reconnecting. miracle or Tragedy? please advise."
+
+[RocketCourierX99]
+name = "Rocket Courier X-99"
+cost = 4
+honor = 4
+copies = 2
+type = "Mechana Construct"
+description = "Once per turn, when you acquire another Mechana Construct, you may put it directly into play."
+flavor_text = "Enhancements over the X-50 model:\n1. Increased speed\n2. (BeTa) - Steering"
+
+[WatchmakersAltar]
+name = "Watchmaker's Altar"
+cost = 5
+honor = 5
+copies = 2
+type = "Mechana Construct"
+description = "Once per turn, gain 1 rune. You may spend it only to acquire a Mechana Construct."
+flavor_text = "Penalty for InfRingEment:\n1. termination\n2. onversion to organic scrap."
+
+### Void ###
 [ArbiterOfThePrecipice]
 name = "Arbiter of the Precipice"
 cost = 4
@@ -65,6 +375,51 @@ type = "Void Hero"
 description = "Draw two cards. Banish a card in your hand."
 flavor_text = "\"Memory and history are no concern of mine. This foul thing should never have existed. Now, it will be as if it never did.\""
 
+[DemonSlayer]
+name = "Demon Slayer"
+cost = 4
+honor = 2
+copies = 2
+type = "Void Hero"
+description = "Gain 3 power."
+flavor_text = "\"How many demons have you slain, stranger?\" Sar asked, lowering his massive sword. \"One so far,\" Nellin replied, and grinned. \"But it was a really, really big one.\""
+
+[EmriOneWithTheVoid]
+name = "Emri, One with the Void"
+cost = 6
+honor = 3
+copies = 1
+type = "Void Hero"
+description = "Gain 4 power"
+flavor_text = "Emri paused above the noble as her blade hovered. \"When you have conquired everything, Xeron\" she said, \"there is still Nothing to fear.\""
+
+[ShadeOfTheBlackWatch]
+name = "Shade of the Black Watch"
+cost = 3
+honor = 1
+copies = 3
+type = "Void Hero"
+description = "Gain 2 power.\nYou may banish a card in your hand or discard pile."
+flavor_text = "The offspring of Samael and Nyx emerge from the Void regularily, and must be banished."
+
+[SpikeVixen]
+name = "Spike Vixen"
+cost = 2
+honor = 1
+copies = 2
+type = "Void Hero"
+description = "Gain 1 power.\nDraw a card."
+flavor_text = "Though Dread Liza has departed the Obsidian Ring, many of her deadly students remain."
+
+[VoidInitiate]
+name = "Void Initiate"
+cost = 1
+honor = 1
+copies = 3
+type = "Void Hero"
+description = "Gain 1 rune.\nYou may banish a card in your hand or discard pile."
+flavor_text = "Those who are still sane after the initiation rites are allowed to become watchers or arbiters."
+
 [Muramasa]
 name = "Muramasa"
 cost = 7
@@ -73,3 +428,20 @@ copies = 1
 type = "Void Construct"
 description = "Once per turn, gain 3 power"
 flavor_text = "Wield the devil, and hell will tremble before you."
+
+[ShadowStar]
+name = "Shadow Star"
+cost = 3
+honor = 2
+copies = 2
+type = "Void Construct"
+description = "Once per turn, gain 1 power."
+flavor_text = "\"Just be careful when you throw it, Godslayer,\" the weaponmaster said with a frown. \"It will not suffer a wielder with poor aim.\""
+
+[VoidThirster]
+name = "Void Thirster"
+cost = 5
+honor = 3
+copies = 2
+type = "Void Construct"
+description = "Once per turn, gain 1 power.\nThe first time you defeat a Monster in the center row each turn, gain 1 honor."
